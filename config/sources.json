@@ -6,11 +6,77 @@
     "repository": "https://github.com/dhileepdev/dhileepdev"
   },
   "sources": [
-    {"id": "google-cloud-skills-boost", "name": "Google Cloud Skills Boost", "url": "https://www.skills.google/public_profiles/8a5dd35c-5200-4ea1-b3a2-ab4f7447c7c2", "status": "configured", "adapter": "manual_public_review", "note": "No supported public achievement API configured; verify badges on the public profile before import."},
-    {"id": "hackerrank", "name": "HackerRank", "url": "https://www.hackerrank.com/profile/dhileep92", "status": "configured", "adapter": "manual_public_review", "note": "Public profile supplied; no supported public achievement API configured."},
-    {"id": "leetcode", "name": "LeetCode", "url": "https://leetcode.com/u/dhileep92/", "status": "configured", "adapter": "manual_public_review", "note": "Public profile supplied; no supported public achievement API configured."},
-    {"id": "github", "name": "GitHub", "url": "https://github.com/dhileepdev", "status": "configured", "adapter": "github_rest", "note": "Uses unauthenticated GitHub REST API for public profile and repository counts only."},
-    {"id": "tryhackme", "name": "TryHackMe", "url": "https://tryhackme.com/p/dhileep1992", "status": "configured", "adapter": "manual_public_review", "note": "Public profile supplied; no supported public achievement API configured."},
+    {
+      "id": "google-cloud-skills-boost",
+      "name": "Google Cloud Skills Boost",
+      "url": "https://www.skills.google/public_profiles/8a5dd35c-5200-4ea1-b3a2-ab4f7447c7c2",
+      "status": "configured",
+      "adapter": "manual_public_review",
+      "api": {
+        "supported_personal_api": false,
+        "mode": "public_badge_links_or_open_badges_export",
+        "auth": "none_for_shared_badge_assertions",
+        "note": "Public profile shows earned badges. For automated verification, supply public per-badge Credly/Open Badges links or exported badge JSON; no supported bulk personal-profile API was found."
+      }
+    },
+    {
+      "id": "hackerrank",
+      "name": "HackerRank",
+      "url": "https://www.hackerrank.com/profile/dhileep92",
+      "status": "configured",
+      "adapter": "manual_public_review",
+      "api": {
+        "supported_personal_api": false,
+        "mode": "manual_public_review",
+        "auth": "HackerRank for Work token applies to enterprise workflows, not personal community profile stats",
+        "note": "Use public certificate/badge verification URLs as evidence. Do not add a Work API token for community profile stats."
+      }
+    },
+    {
+      "id": "leetcode",
+      "name": "LeetCode",
+      "url": "https://leetcode.com/u/dhileep92/",
+      "status": "configured",
+      "adapter": "manual_public_review",
+      "api": {
+        "supported_personal_api": false,
+        "mode": "manual_only",
+        "auth": "none",
+        "note": "LeetCode exposes no documented public API; its Terms prohibit crawling and scraping. Keep public-profile values manual until an approved interface exists."
+      }
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "url": "https://github.com/dhileepdev",
+      "status": "configured",
+      "adapter": "github_rest",
+      "api": {
+        "base_url": "https://api.github.com",
+        "auth": "none for public data",
+        "endpoints": [
+          "/users/dhileepdev",
+          "/users/dhileepdev/repos?per_page=100&sort=updated"
+        ],
+        "fields": ["public_repos", "followers", "repository stargazers_count"],
+        "note": "Paginate repository results to count every public repository and star. Do not request private fields."
+      }
+    },
+    {
+      "id": "tryhackme",
+      "name": "TryHackMe",
+      "url": "https://tryhackme.com/p/dhileep1992",
+      "status": "configured",
+      "adapter": "manual_public_review",
+      "api": {
+        "supported_personal_api": false,
+        "mode": "manual_public_review",
+        "enterprise_api": "https://tryhackme.com/api/v2/external",
+        "enterprise_auth": "THM-API-KEY",
+        "enterprise_scope": "Organisation learners only; not a personal public-profile API",
+        "note": "Use public badge/profile evidence manually. Enable the Enterprise API only if this account belongs to an organisation tenant and the tenant owner provides a scoped key through GitHub Actions secrets."
+      }
+    },
     {"id": "aws-skill-builder", "name": "AWS Skill Builder", "url": null, "status": "pending", "adapter": null},
     {"id": "cncf-linux-foundation", "name": "CNCF / Linux Foundation", "url": null, "status": "pending", "adapter": null},
     {"id": "microsoft-learn", "name": "Microsoft Learn", "url": null, "status": "pending", "adapter": null},

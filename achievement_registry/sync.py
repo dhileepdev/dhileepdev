@@ -26,10 +26,26 @@ def fetch_json(url: str) -> Any:
         return json.load(response)
 
 
+def fetch_github_repositories(username: str) -> list[dict[str, Any]]:
+    """Read every page of public repositories so aggregate stars are complete."""
+    repositories: list[dict[str, Any]] = []
+    page = 1
+    while True:
+        batch = fetch_json(
+            f"https://api.github.com/users/{username}/repos?per_page=100&sort=updated&page={page}"
+        )
+        if not isinstance(batch, list):
+            raise ValueError("GitHub repositories endpoint returned an unexpected response.")
+        repositories.extend(batch)
+        if len(batch) < 100:
+            return repositories
+        page += 1
+
+
 def github_adapter(source: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str]:
     username = source["url"].rstrip("/").split("/")[-1]
     profile = fetch_json(f"https://api.github.com/users/{username}")
-    repos = fetch_json(f"https://api.github.com/users/{username}/repos?per_page=100&sort=updated")
+    repos = fetch_github_repositories(username)
     metrics = [
         {"name": "public_repositories", "value": profile.get("public_repos"), "unit": "repositories"},
         {"name": "followers", "value": profile.get("followers"), "unit": "people"},

@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from achievement_registry import sync as registry
+from achievement_registry import render_readme
 
 
 class RegistryTests(unittest.TestCase):
@@ -24,6 +25,18 @@ class RegistryTests(unittest.TestCase):
 
     def test_pending_adapter_never_invents_achievements(self):
         self.assertEqual(registry.pending_adapter({"id": "source"}), ([], [], "pending_public_interface"))
+
+    def test_readme_renderer_links_verified_items_and_replaces_markers(self):
+        section = render_readme.render(
+            {"achievements": [{"name": "Cloud badge", "source_id": "google-cloud", "verification_url": "https://example.com/verify"}]},
+            {"metrics": [{"name": "followers", "value": 7, "unit": "people", "source_id": "github", "source_url": "https://github.com/example"}]},
+        )
+        updated = render_readme.update_readme("Intro\n<!-- ACHIEVEMENTS:START -->\nold\n<!-- ACHIEVEMENTS:END -->\nFooter", section)
+        self.assertIn("![google-cloud: Cloud badge](https://img.shields.io/badge/", updated)
+        self.assertIn("](https://example.com/verify)", updated)
+        self.assertIn("![github: Followers: 7 people](https://img.shields.io/badge/", updated)
+        self.assertIn("](https://github.com/example)", updated)
+        self.assertNotIn("old", updated)
 
     def test_sync_writes_normalized_outputs(self):
         with tempfile.TemporaryDirectory() as tmp:
