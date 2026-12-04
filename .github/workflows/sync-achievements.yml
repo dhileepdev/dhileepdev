@@ -21,6 +21,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Sync public sources
         run: python -m achievement_registry.sync
+      - name: Render README registry section
+        run: python -m achievement_registry.render_readme
       - name: Propose updated registry
         uses: peter-evans/create-pull-request@v7
         with:
@@ -29,4 +31,4 @@ jobs:
           title: "Update achievement registry"
           commit-message: "chore: sync achievement registry"
           body: "Automated registry refresh from configured public sources. Review generated JSON before merging."
-          add-paths: data/*.json
+          add-paths: data/*.json README.md
