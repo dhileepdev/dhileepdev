@@ -1,0 +1,32 @@
+name: Sync achievement registry
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run registry tests
+        run: python -m unittest discover -s tests -v
+      - name: Sync public sources
+        run: python -m achievement_registry.sync
+      - name: Propose updated registry
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/achievement-registry
+          delete-branch: true
+          title: "Update achievement registry"
+          commit-message: "chore: sync achievement registry"
+          body: "Automated registry refresh from configured public sources. Review generated JSON before merging."
+          add-paths: data/*.json

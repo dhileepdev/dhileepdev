@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "owner": "dhileepdev",
+  "portfolio": {
+    "website": "https://dhileep.info",
+    "repository": "https://github.com/dhileepdev/dhileepdev"
+  },
+  "sources": [
+    {"id": "google-cloud-skills-boost", "name": "Google Cloud Skills Boost", "url": "https://www.skills.google/public_profiles/8a5dd35c-5200-4ea1-b3a2-ab4f7447c7c2", "status": "configured", "adapter": "manual_public_review", "note": "No supported public achievement API configured; verify badges on the public profile before import."},
+    {"id": "hackerrank", "name": "HackerRank", "url": "https://www.hackerrank.com/profile/dhileep92", "status": "configured", "adapter": "manual_public_review", "note": "Public profile supplied; no supported public achievement API configured."},
+    {"id": "leetcode", "name": "LeetCode", "url": "https://leetcode.com/u/dhileep92/", "status": "configured", "adapter": "manual_public_review", "note": "Public profile supplied; no supported public achievement API configured."},
+    {"id": "github", "name": "GitHub", "url": "https://github.com/dhileepdev", "status": "configured", "adapter": "github_rest", "note": "Uses unauthenticated GitHub REST API for public profile and repository counts only."},
+    {"id": "tryhackme", "name": "TryHackMe", "url": "https://tryhackme.com/p/dhileep1992", "status": "configured", "adapter": "manual_public_review", "note": "Public profile supplied; no supported public achievement API configured."},
+    {"id": "aws-skill-builder", "name": "AWS Skill Builder", "url": null, "status": "pending", "adapter": null},
+    {"id": "cncf-linux-foundation", "name": "CNCF / Linux Foundation", "url": null, "status": "pending", "adapter": null},
+    {"id": "microsoft-learn", "name": "Microsoft Learn", "url": null, "status": "pending", "adapter": null},
+    {"id": "datacamp", "name": "DataCamp", "url": null, "status": "pending", "adapter": null}
+  ]
+}
