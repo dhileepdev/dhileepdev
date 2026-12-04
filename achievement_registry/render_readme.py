@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
@@ -17,36 +18,43 @@ def escape(value: Any) -> str:
     return str(value).replace("|", "\\|").replace("\n", " ").strip()
 
 
+def badge(label: str, message: str, color: str, target: str | None = None) -> str:
+    label_part = quote(escape(label).replace("-", "--"), safe="")
+    message_part = quote(escape(message).replace("-", "--"), safe="")
+    image = f"https://img.shields.io/badge/{label_part}-{message_part}-{color}?style=for-the-badge"
+    image_md = f"![{escape(label)}: {escape(message)}]({image})"
+    return f"[{image_md}]({target})" if target else image_md
+
+
 def render(achievements_doc: dict[str, Any], metrics_doc: dict[str, Any]) -> str:
     lines = [START, "### Verified achievements", ""]
     achievements = achievements_doc.get("achievements", [])
     if achievements:
-        lines.extend(["| Achievement | Provider | Earned |", "|---|---|---|"])
         for item in achievements:
-            label = escape(item.get("name") or item.get("title") or item.get("id") or "Verified achievement")
+            name = escape(item.get("name") or item.get("title") or item.get("id") or "Verified achievement")
+            provider = escape(item.get("provider_name") or item.get("source_id") or "Achievement")
+            label = provider
+            message = name
+            earned = item.get("earned_at") or item.get("issued_at")
+            if earned:
+                message += f" ({escape(earned)})"
             url = item.get("verification_url") or item.get("url") or item.get("source_url")
-            if url:
-                label = f"[{label}]({url})"
-            provider = escape(item.get("provider_name") or item.get("source_id") or "")
-            earned = escape(item.get("earned_at") or item.get("issued_at") or "")
-            lines.append(f"| {label} | {provider} | {earned} |")
+            lines.append(badge(label, message, "brightgreen", url))
     else:
         lines.append("No verified achievements are available yet.")
 
     metrics = metrics_doc.get("metrics", [])
     if metrics:
-        lines.extend(["", "### Public metrics", "", "| Metric | Value | Source |", "|---|---:|---|"])
+        lines.extend(["", "### Public metrics", ""])
         for item in metrics:
-            name = escape(item.get("name", ""))
+            name = escape(item.get("name", "")).replace("_", " ").title()
             value = escape(item.get("value", ""))
             unit = escape(item.get("unit", ""))
             source = escape(item.get("source_id", ""))
             if unit:
                 value = f"{value} {unit}"
             url = item.get("source_url")
-            if url:
-                source = f"[{source}]({url})"
-            lines.append(f"| {name} | {value} | {source} |")
+            lines.append(badge(source or "Metric", f"{name}: {value}", "blue", url))
     lines.append(END)
     return "\n".join(lines)
 
