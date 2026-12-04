@@ -10,7 +10,9 @@
 ![](https://streak-stats.demolab.com/?user=dhileepdev&theme=dark&hide_border=false)<br/>
 ![](https://github-readme-stats.shion.dev/api/top-langs/?username=dhileepdev&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
 
+## 🏅 Achievements & Public Metrics
 
+Registry data: [`achievements.json`](data/achievements.json) · [Source inventory](config/sources.json)
 <!-- ACHIEVEMENTS:START -->
 <!-- ACHIEVEMENTS:END -->
 
