@@ -14,6 +14,15 @@
 
 Registry data: [`achievements.json`](data/achievements.json) · [Source inventory](config/sources.json)
 <!-- ACHIEVEMENTS:START -->
+### Verified achievements
+
+No verified achievements are available yet.
+
+### Public metrics
+
+[![github: Public Repositories: 24 repositories](https://img.shields.io/badge/github-Public%20Repositories%3A%2024%20repositories-blue?style=for-the-badge)](https://github.com/dhileepdev)
+[![github: Followers: 0 people](https://img.shields.io/badge/github-Followers%3A%200%20people-blue?style=for-the-badge)](https://github.com/dhileepdev)
+[![github: Public Repository Stars: 0 stars](https://img.shields.io/badge/github-Public%20Repository%20Stars%3A%200%20stars-blue?style=for-the-badge)](https://github.com/dhileepdev)
 <!-- ACHIEVEMENTS:END -->
 
 ### ✍️ Random Dev Quote
@@ -40,3 +49,4 @@ Registry data: [`achievements.json`](data/achievements.json) · [Source inventor
 <p align="center">
   ⚡️ Fun fact: I run Kubernetes clusters on homelab hardware on weekends. Yes, I live the dream 24/7.
 </p>
+
