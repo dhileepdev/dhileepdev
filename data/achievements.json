@@ -1,20 +1,56 @@
 {
   "schema_version": 1,
-  "generated_at": null,
+  "generated_at": "2026-12-04T18:50:58Z",
   "portfolio": {
     "website": "https://dhileep.info",
     "repository": "https://github.com/dhileepdev/dhileepdev"
   },
   "sources": [
-    {"source_id": "google-cloud-skills-boost", "status": "pending_public_interface", "message": "No supported public achievement API configured; verify badges on the public profile before import."},
-    {"source_id": "hackerrank", "status": "pending_public_interface", "message": "Public profile supplied; no supported public achievement API configured."},
-    {"source_id": "leetcode", "status": "pending_public_interface", "message": "Public profile supplied; no supported public achievement API configured."},
-    {"source_id": "github", "status": "not_yet_synced", "message": "Run the scheduled workflow to retrieve public profile metrics."},
-    {"source_id": "tryhackme", "status": "pending_public_interface", "message": "Public profile supplied; no supported public achievement API configured."},
-    {"source_id": "aws-skill-builder", "status": "pending", "message": "Profile URL not provided."},
-    {"source_id": "cncf-linux-foundation", "status": "pending", "message": "Profile URL not provided."},
-    {"source_id": "microsoft-learn", "status": "pending", "message": "Profile URL not provided."},
-    {"source_id": "datacamp", "status": "pending", "message": "Profile URL not provided."}
+    {
+      "source_id": "google-cloud-skills-boost",
+      "status": "pending_public_interface",
+      "message": null
+    },
+    {
+      "source_id": "hackerrank",
+      "status": "pending_public_interface",
+      "message": null
+    },
+    {
+      "source_id": "leetcode",
+      "status": "pending_public_interface",
+      "message": null
+    },
+    {
+      "source_id": "github",
+      "status": "ok",
+      "message": null
+    },
+    {
+      "source_id": "tryhackme",
+      "status": "pending_public_interface",
+      "message": null
+    },
+    {
+      "source_id": "aws-skill-builder",
+      "status": "pending",
+      "message": "Profile URL not provided."
+    },
+    {
+      "source_id": "cncf-linux-foundation",
+      "status": "pending",
+      "message": "Profile URL not provided."
+    },
+    {
+      "source_id": "microsoft-learn",
+      "status": "pending",
+      "message": "Profile URL not provided."
+    },
+    {
+      "source_id": "datacamp",
+      "status": "pending",
+      "message": "Profile URL not provided."
+    }
   ],
   "achievements": []
 }
