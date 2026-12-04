@@ -31,4 +31,6 @@ jobs:
           title: "Update achievement registry"
           commit-message: "chore: sync achievement registry"
           body: "Automated registry refresh from configured public sources. Review generated JSON before merging."
-          add-paths: data/*.json README.md
+          add-paths: |
+            data/*.json 
+            README.md
