@@ -1,39 +1,3 @@
-# Dhileep Kumar
-
-**Lead DevOps Engineer · 9 yrs · SRE · Platform Engineering · DR & Compliance**
-
-> Building resilient platforms, automating compliance, and keeping the pager quiet.
-
-<p align="center">
-  <a href="https://github.com/dhileepdev?tab=repositories&sort=updated">
-    <img src="https://github-readme-stats.vercel.app/api?username=dhileepdev&theme=radical&show_icons=true&count_private=true&include_all_commits=true&hide=prs,issues" alt="GitHub Stats"/>
-  </a>
-  <a href="https://github.com/dhileepdev?tab=graphs">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=dhileepdev&theme=radical&layout=compact&hide=html,css" alt="Top Langs"/>
-  </a>
-</p>
-
-<h3 align="center">
-  <a href="https://github.com/dhileepdev?tab=repositories&direction=desc&sort=updated">My Projects</a> |
-  <a href="https://github.com/dhileepdev?tab=stars">Starred</a> |
-  <a href="https://github.com/dhileepdev?tab=followers">Followers</a>
-</h3>
-
----
-
-## 👨‍💻 About Me
-
-Senior Lead DevOps Engineer with 9 years of experience in SRE, platform engineering, and disaster recovery. I specialize in building resilient, automated platforms that enable fast, reliable software delivery while maintaining strict compliance and operational excellence.
-
-**Expertise**: CI/CD pipelines, Kubernetes cluster management, Infrastructure as Code (Terraform), policy automation (Kyverno), container security (Trivy), incident command, and SRE practice adoption.
-
-**Philosophy**: "Automate everything that can be automated, and document the rest. A good SRE makes themselves obsolete by building systems that run themselves."
-
-**Currently working on**: DR incident dashboards, compliance security scanners, terraform landing zones, devops plugin ecosystems, and audit evidence packs.
-
-<details>
-<summary><b>Tech Stack</b></summary>
-
 <p align="center">
   <img src="assets/terminal-header.svg" alt="Terminal: whoami, lead-devops-sre-engineer" width="800">
 </p>
