@@ -10,6 +10,10 @@
 ![](https://streak-stats.demolab.com/?user=dhileepdev&theme=dark&hide_border=false)<br/>
 ![](https://github-readme-stats.shion.dev/api/top-langs/?username=dhileepdev&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
 
+
+<!-- ACHIEVEMENTS:START -->
+<!-- ACHIEVEMENTS:END -->
+
 ### ✍️ Random Dev Quote
 ![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
 
